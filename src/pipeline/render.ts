@@ -2,7 +2,7 @@ import { mkdirSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 const isFinal = process.argv.includes('--mode=final');
 const dur = isFinal ? 60 : 8;
-const res = isFinal ? '1080:1920' : '480:854';
+const res = isFinal ? '1080x1920' : '480x854';
 const fps = 30;
 mkdirSync('projects/current/output', { recursive: true });
 const out = 'projects/current/output/' + (isFinal ? 'final' : 'preview') + '.mp4';

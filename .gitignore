@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.next/
+projects/current/
+projects/*/output/*.mp4
+projects/*/output/*.tmp
+*.log
+.DS_Store
+.env
+.env.local
+assets/fonts/*.ttf
+assets/fonts/*.otf

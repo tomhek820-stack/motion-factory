@@ -1,0 +1,28 @@
+engines:
+  - { name: revideo, license: MIT, role: default }
+  - { name: remotion, license: "source-available", role: optional }
+  - { name: motion-canvas, license: MIT, role: specialized }
+
+icons:
+  - { name: lucide, license: ISC }
+  - { name: tabler, license: MIT }
+  - { name: heroicons, license: MIT }
+
+animated_icons:
+  - { name: react-useanimations, license: MIT, type: lottie }
+
+motion_components:
+  - { name: onda, license: "open (copy-paste)", engine: remotion }
+  - { name: motion-anything, license: Apache-2.0 }
+
+audio:
+  tts:
+    - { name: silma-tts, license: Apache-2.0, lang: [ar, en] }
+  music:
+    - { name: musicgen, license: "open weights (Meta)" }
+    - { name: stable-audio-3, license: "open weights (Stability)" }
+  alignment:
+    - { name: whisper-cpp }
+
+arabic:
+  - { name: harakah-fixer, license: MIT }

@@ -1,0 +1,77 @@
+name: Produce Motion Graphic
+
+on:
+  workflow_dispatch:
+    inputs:
+      idea:     { required: true,  type: string }
+      duration: { required: true,  type: number, default: 60 }
+      platform: { required: true,  type: choice, default: TikTok, options: [TikTok, Reels, Shorts, YouTube] }
+      aspect:   { required: true,  type: choice, default: '9:16',  options: ['9:16','16:9','1:1'] }
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: npm install --no-audit --no-fund
+      - run: bash scripts/bootstrap.sh
+      - name: Pipeline
+        env:
+          IDEA:     ${{ inputs.idea }}
+          DURATION: ${{ inputs.duration }}
+          PLATFORM: ${{ inputs.platform }}
+          ASPECT:   ${{ inputs.aspect }}
+        run: |
+          npm run analyze
+          npm run script
+          npm run storyboard
+          npm run timeline
+          npm run select-engine
+          npm run select-template
+      - name: Render preview
+        run: npm run render -- --mode=preview
+      - name: QA preview
+        run: npx tsx src/pipeline/qa-check.ts projects/current/output/preview.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-${{ github.run_id }}
+          path: projects/current/output/preview.mp4
+          retention-days: 3
+
+  final:
+    needs: preview
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg zip
+      - run: npm install --no-audit --no-fund
+      - run: bash scripts/bootstrap.sh
+      - name: Pipeline
+        env:
+          IDEA:     ${{ inputs.idea }}
+          DURATION: ${{ inputs.duration }}
+          PLATFORM: ${{ inputs.platform }}
+          ASPECT:   ${{ inputs.aspect }}
+        run: |
+          npm run analyze && npm run script && npm run storyboard
+          npm run timeline && npm run select-engine && npm run select-template
+      - name: Render final
+        run: npm run render -- --mode=final
+      - name: QA final
+        run: npx tsx src/pipeline/qa-check.ts projects/current/output/final.mp4
+      - name: Bundle
+        run: cd projects/current && zip -r ../../project-${{ github.run_id }}.zip . -x "output/*.tmp"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: final-video-${{ github.run_id }}
+          path: |
+            projects/current/output/final.mp4
+            projects/current/*.json
+            projects/current/script.md
+            project-${{ github.run_id }}.zip
+          retention-days: 30

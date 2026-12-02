@@ -1,0 +1,10 @@
+import { mkdirSync } from 'node:fs';
+import { execSync } from 'node:child_process';
+const isFinal = process.argv.includes('--mode=final');
+const dur = isFinal ? 60 : 8;
+const res = isFinal ? '1080:1920' : '480:854';
+const fps = 30;
+mkdirSync('projects/current/output', { recursive: true });
+const out = 'projects/current/output/' + (isFinal ? 'final' : 'preview') + '.mp4';
+execSync('ffmpeg -y -f lavfi -i color=c=0x0a0a14:s=' + res + ':d=' + dur + ':r=' + fps + ' -f lavfi -i sine=frequency=440:duration=' + dur + ' -shortest -c:v libx264 -pix_fmt yuv420p -b:v 8M -c:a aac ' + out, { stdio: 'inherit' });
+console.log(out + ' rendered');

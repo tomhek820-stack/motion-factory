@@ -1,0 +1,21 @@
+{
+"name": "motion-factory",
+"version": "0.1.0",
+"private": true,
+"type": "module",
+"scripts": {
+"analyze": "tsx src/pipeline/analyze.ts",
+"script": "tsx src/pipeline/script.ts",
+"storyboard": "tsx src/pipeline/storyboard.ts",
+"timeline": "tsx src/pipeline/timeline.ts",
+"select-engine": "tsx src/pipeline/select-engine.ts",
+"select-template": "tsx src/pipeline/select-template.ts",
+"render": "tsx src/pipeline/render.ts",
+"qa": "tsx src/pipeline/qa-check.ts"
+},
+"devDependencies": {
+"typescript": "^5.5.0",
+"tsx": "^4.19.0",
+"@types/node": "^22.0.0"
+}
+}
